@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://5j28o282nphv"]
+
+[ext_resource type="Script" uid="uid://r3bxi6373qd2" path="res://player/player.gd" id="1_oul6g"]
+[ext_resource type="PackedScene" uid="uid://c7cbphv6rgici" path="res://grabbables/flashlight/flashlight.tscn" id="2_rkbax"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kqu6x"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oul6g"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Animation" id="Animation_rkbax"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grabbables/Flashlight:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.48519772, -0.7839037, -0.004200816)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grabbables/Flashlight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.23666948, 1.5286005, -1.0188919)]
+}
+
+[sub_resource type="Animation" id="Animation_g1dw6"]
+resource_name = "take_torch"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Grabbables/Flashlight:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.48519772, -0.7839037, -0.004200816), Vector3(0.48519772, -0.3507074, -0.40853)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Grabbables/Flashlight:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.23666948, 1.5286005, -1.0188919), Vector3(-0.0201526, 1.3312943, 0.2914047)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yw30f"]
+_data = {
+&"RESET": SubResource("Animation_rkbax"),
+&"take_torch": SubResource("Animation_g1dw6")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=1459615107]
+script = ExtResource("1_oul6g")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1296497574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_kqu6x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=511894323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_oul6g")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=633268751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5213836, 0)
+
+[node name="RemoteTransform3D" type="RemoteTransform3D" parent="Camera3D" unique_id=1693503836]
+remote_path = NodePath("../../Grabbables")
+
+[node name="Grabbables" type="Node3D" parent="." unique_id=628819277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5213836, 0)
+
+[node name="Flashlight" parent="Grabbables" unique_id=1384713312 instance=ExtResource("2_rkbax")]
+transform = Transform3D(0.2215939, -0.08690325, 0.97125894, -0.82779056, 0.50969434, 0.23446625, -0.515421, -0.8559554, 0.04100746, 0.48519772, -0.7839037, -0.004200816)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=827223496]
+libraries/ = SubResource("AnimationLibrary_yw30f")
+
+[node name="TorchTimer" type="Timer" parent="." unique_id=1697555387]
+wait_time = 0.3
+one_shot = true
+
+[connection signal="timeout" from="TorchTimer" to="." method="_on_torch_timer_timeout"]

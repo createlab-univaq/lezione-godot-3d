@@ -1,0 +1,53 @@
+[gd_scene format=4 uid="uid://c78v6kiw6d7pt"]
+
+[ext_resource type="Texture2D" uid="uid://crsqkmxjqsn85" path="res://models/haunted_house/textures/material_6_baseColor.png" id="1_0su2c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1fyt1"]
+resource_name = "material_6"
+cull_mode = 2
+albedo_texture = ExtResource("1_0su2c")
+roughness = 0.89297134
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_0v5bd"]
+_surfaces = [{
+"aabb": AABB(-42.125984, -13.779527, -2.4437068e-06, 84.25197, 55.905502, 2.3622057),
+"format": 34896613377,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAQAAAAMABAAFAAAABQAEAAYABwAIAAYABwAGAAkABwAJAAoACQAGAAsACwAMAAkADAALAA0ADgANAA8ADQAOABAAEQASABMAEgARABQAFQAWABcAGAAWABUAGAAZABYAGgAZABgAGwAZABoAHAAZABsA"),
+"name": "material_6",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 29,
+"vertex_data": PackedByteArray("Qqwxfv7/AAD///7//v8AAP//MX7+/wAAQqz+//7/AAC8UzF+/v8AAEKs///+/wAAvFP///7/AAAAAIhW/v8AAAAA/v/+/wAABjcxfv7/AAAGN4hW//8AALxTMX7+/wAABjcAAP7/AAC8UwAA/v8AAEKsMX7+/wAAvFMxfv7/AABCrAAA/v8AAAAA/v8AAAAA//8AAAAAAAD///7/AAAAAAAAAAAAAAAAQqwAAP7/AAANrnYp/v8AAA2uAAD+/wAAQqwxfv7/AADzznYp/v8AAP7/MX7+/wAA/v8AAP7/AADzzgAA/v8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_4vxbt"]
+resource_name = "Sketchfab_Scene_������������������_���������_0"
+_surfaces = [{
+"aabb": AABB(-42.125984, -13.779527, -2.4437068e-06, 84.25197, 55.905502, 2.3622057),
+"attribute_data": PackedByteArray("INYYv/7//v/+/xi/INb+/92pGL8g1v7/3an+/4Kb/3/dqRi/3an/f4KbGL/+//7//3//f/9//v////9//39Dq4KbGL+Cm0OrgpsYv92p/v/dqRi//39Dq92p/v+Cmxi//39Dq/9////dqf7/3an/fyDWGL8g1v9/3akYvyDW/38G17qUBtf/fyDWGL9557qU/v8Yv/7//3955/9/"),
+"format": 34896613399,
+"index_count": 60,
+"index_data": PackedByteArray("AAABAAIAAQAAAAMABAAFAAAABQAEAAYABwAIAAkACAAHAAoACwAMAA0ADAALAA4ADwAQABEAEgATABQAFQAWABcAGAAZABoAGwAcAB0AHAAbAB4AHwAgACEAIgAgAB8AIgAjACAAJAAjACIAJQAjACQAJgAjACUA"),
+"material": SubResource("StandardMaterial3D_1fyt1"),
+"name": "material_6",
+"primitive": 3,
+"uv_scale": Vector4(10, 10, 0, 0),
+"vertex_count": 39,
+"vertex_data": PackedByteArray("Qqwxfv7//n////7//v/+f///MX7+//5/Qqz+//7//n+8UzF+/v/+f0Ks///+//5/vFP///7//n8GNwAA/v/+f7xTMX7+//5/vFMAAP7//n8GNzF+/v/+fwAA/v8AAAAA//8AAAAAAAD///7/AAAAAAAAAAAAAAAAAACIVv7//n8GNzF+/v/+fwY3iFb///5/Bjcxfv7//n+8U////v/+f7xTMX7+//5/AACIVv7//n+8U////v/+fwY3MX7+//5/AACIVv7//n8AAP7//v/+f7xT///+//5/vFMAAP7//n9CrDF+/v/+f0KsAAD+//5/vFMxfv7//n9CrAAA/v/+fw2udin+//5/Da4AAP7//n9CrDF+/v/+f/POdin+//5//v8xfv7//n/+/wAA/v/+f/POAAD+//5//3////9/////f////3////9/////f////3////9/////f////3////9/////f/7//3/+//9//v//f/7//3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f////3////9/////f///")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_0v5bd")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0su2c"]
+size = Vector3(84.24524, 55.85559, 3.1636353)
+
+[node name="Floor" type="StaticBody3D" unique_id=1229708503]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=217006611]
+mesh = SubResource("ArrayMesh_4vxbt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=214194531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0256958, 14.237854, 1.0818176)
+shape = SubResource("BoxShape3D_0su2c")

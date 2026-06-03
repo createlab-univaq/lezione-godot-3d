@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c7cbphv6rgici"]
+
+[ext_resource type="Script" uid="uid://c4atubd1xtrjm" path="res://grabbables/flashlight/flashlight.gd" id="1_a3h6o"]
+[ext_resource type="PackedScene" uid="uid://d4k36pyckupc6" path="res://models/flashlight/flashlight_model.tscn" id="1_dgok5"]
+
+[node name="Flashlight" type="Node3D" unique_id=1384713312]
+script = ExtResource("1_a3h6o")
+
+[node name="FlashlightModel" parent="." unique_id=597731034 instance=ExtResource("1_dgok5")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=339852117]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.21199232, 0, 0)
+light_energy = 3.0
+spot_range = 6.654774
+spot_angle = 30.999191
